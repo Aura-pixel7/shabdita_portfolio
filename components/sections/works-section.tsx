@@ -61,6 +61,10 @@ const longFormVideos = [
     id: "ai42nZBtAxQ",
     label: "Documentary",
   },
+  {
+    id: "VThpXoturoY",
+    label: "Edit",
+  },
 ];
 
 // ─── Short video card (portrait 9:16) ─────────────────────────────────────────
