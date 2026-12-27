@@ -1,5 +1,6 @@
 import { FloatingNav } from "@/components/ui/floating-navbar";
 import { HeroSection } from "@/components/sections/hero-section";
+import { ShowreelSection } from "@/components/sections/showreel-section";
 import { AboutSection } from "@/components/sections/about-section";
 import { WorksSection } from "@/components/sections/works-section";
 import { ProcessSection } from "@/components/sections/process-section";
@@ -24,6 +25,9 @@ export default function Home() {
       <CurtainRevealLayout footer={<FooterSection />}>
         {/* Hero Section - The Hook */}
         <HeroSection />
+
+        {/* Showreel - plays the work right after the hook */}
+        <ShowreelSection />
 
         {/* Kinetic Marquee - Breaking the grid */}
         <div className="relative -my-8 md:-my-12 z-0">
