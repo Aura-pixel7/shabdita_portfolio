@@ -1,212 +1,51 @@
 "use client";
 
-import React, { useState } from "react";
-import { cn } from "@/lib/utils";
+import React from "react";
+import { VideoCard, type Video } from "@/components/ui/video-card";
+import { SaasCarousel, type SaasFilm } from "@/components/ui/saas-carousel";
+import { AiSpotlight, type AiFilm } from "@/components/ui/ai-spotlight";
 
 // ─── Data ────────────────────────────────────────────────────────────────────
 
-const shortFormVideos = [
-  {
-    id: "jpZmL-75yvU",
-    label: "Motion Graphics",
-  },
-  {
-    id: "Pk9uM3N0lZI",
-    label: "Hook",
-  },
-  {
-    id: "LVT107Kq_8U",
-    label: "Edit",
-  },
-  {
-    id: "caQKqWN0ybQ",
-    label: "Motion",
-  },
-  {
-    id: "WA7p66UtUrE",
-    label: "Edit",
-  },
-  {
-    id: "0c3j-08vStM",
-    label: "Visual",
-  },
-  {
-    id: "Psom1a1cpzI",
-    label: "Color",
-  },
-  {
-    id: "fBgJxLQryXE",
-    label: "Edit",
-  },
+const shortFormVideos: Video[] = [
+  { id: "jpZmL-75yvU", title: "Nvidia", label: "Motion Graphics" },
+  { id: "caQKqWN0ybQ", title: "DZ!NR Edit", label: "Talking Head" },
+  { id: "fBgJxLQryXE", title: "Kinetic Typography", label: "Text Based" },
+  { id: "LVT107Kq_8U", title: "Level Up", label: "Brand Ad" },
+  { id: "WA7p66UtUrE", title: "Trending Reels", label: "Motion Graphics" },
+  { id: "Psom1a1cpzI", title: "Text Based", label: "Text Based" },
+  { id: "0c3j-08vStM", title: "E-Waste", label: "Infotainment" },
+  { id: "Pk9uM3N0lZI", title: "Hook", label: "Hook" },
 ];
 
-const longFormVideos = [
-  {
-    id: "MBsOlp-jpXc",
-    label: "Motion",
-  },
-  {
-    id: "9jBidHT8HtM",
-    label: "Cinematic",
-  },
-  {
-    id: "Sf6Qy7afCe8",
-    label: "Podcast Hook",
-  },
-  {
-    id: "HUzLnW2F6ng",
-    label: "Infotainment",
-  },
-  {
-    id: "ai42nZBtAxQ",
-    label: "Documentary",
-  },
-  {
-    id: "VThpXoturoY",
-    label: "Edit",
-  },
+// The middle film is the one highlighted when the page opens
+const saasFilms: SaasFilm[] = [
+  { title: "Meta Ad", id: "YHzCxTgQHoM" },
+  { title: "ChatGPT", id: "iwI_DO278FM" },
+  { title: "YT Music", id: "mZlCeFevjTI" },
 ];
 
-// ─── Short video card (portrait 9:16) ─────────────────────────────────────────
+// Add the YouTube ID when the film is uploaded
+const aiFilm: AiFilm = {
+  title: "Vox by AI",
+  description:
+    "I love how a Vox explainer makes you lean in: torn paper, cut-outs, a highlighter landing on just the right line. Even as technology races ahead, Vox holds on to that warm, analog, made-by-hand feel. So I set out to see if AI could help me tell a story that way. This is what came out of that experiment.",
+  id: "C622f2WpyAQ",
+};
 
-function ShortCard({ video }: { video: (typeof shortFormVideos)[0] }) {
-  const [hovered, setHovered] = useState(false);
-  // Once clicked, the video is considered "activated" — stays colorful
-  const [activated, setActivated] = useState(false);
-
-  const isColorful = hovered || activated;
-
-  return (
-    <div
-      className="group flex flex-col gap-3"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      data-cursor-hover
-    >
-      {/* 9:16 portrait frame */}
-      <div
-        className={cn(
-          "relative overflow-hidden rounded-2xl border border-white/10 bg-white/5",
-          "transition-all duration-500",
-          isColorful ? "border-white/30 shadow-[0_0_40px_rgba(255,255,255,0.06)]" : ""
-        )}
-        style={{
-          aspectRatio: "9/16",
-          filter: isColorful ? "grayscale(0)" : "grayscale(1)",
-          transform: hovered ? "scale(1.08)" : "scale(1)",
-          transition: "filter 0.5s ease, transform 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease",
-        }}
-      >
-        <iframe
-          src={`https://www.youtube.com/embed/${video.id}?rel=0&modestbranding=1`}
-          title={video.label}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          referrerPolicy="strict-origin-when-cross-origin"
-          allowFullScreen
-          className="absolute inset-0 w-full h-full"
-          style={{ border: "none" }}
-        />
-        {/* Transparent click-intercept overlay — disappears on first click, turning card colorful */}
-        {!activated && (
-          <div
-            className="absolute inset-0 z-10 cursor-pointer"
-            onClick={() => setActivated(true)}
-          />
-        )}
-      </div>
-
-      {/* Label */}
-      <div className="flex items-center justify-between px-1">
-        <span className="font-nohemi text-xs text-white/40 uppercase tracking-[0.2em]">
-          {video.label}
-        </span>
-        <a
-          href={`https://youtube.com/shorts/${video.id}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-nohemi text-xs text-white/30 hover:text-white transition-colors duration-300 flex items-center gap-1"
-        >
-          Watch
-          <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-          </svg>
-        </a>
-      </div>
-    </div>
-  );
-}
-
-// ─── Long video card (landscape 16:9) ─────────────────────────────────────────
-
-function LongCard({ video }: { video: (typeof longFormVideos)[0] }) {
-  const [hovered, setHovered] = useState(false);
-  // Once clicked, the video is considered "activated" — stays colorful
-  const [activated, setActivated] = useState(false);
-
-  const isColorful = hovered || activated;
-
-  return (
-    <div
-      className="group flex flex-col gap-3"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-      data-cursor-hover
-    >
-      {/* Label — above the video */}
-      <div className="flex items-center justify-between px-1">
-        <span className="font-nohemi text-xs text-white/40 uppercase tracking-[0.2em]">
-          {video.label}
-        </span>
-        <a
-          href={`https://youtu.be/${video.id}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="font-nohemi text-xs text-white/30 hover:text-white transition-colors duration-300 flex items-center gap-1"
-        >
-          Watch
-          <svg className="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-          </svg>
-        </a>
-      </div>
-
-      {/* 16:9 landscape frame */}
-      <div
-        className={cn(
-          "relative overflow-hidden rounded-2xl border border-white/10 bg-white/5",
-          "transition-all duration-500",
-          isColorful ? "border-white/30 shadow-[0_0_40px_rgba(255,255,255,0.06)]" : ""
-        )}
-        style={{
-          aspectRatio: "16/9",
-          filter: isColorful ? "grayscale(0)" : "grayscale(1)",
-          transform: hovered ? "scale(1.08)" : "scale(1)",
-          transition: "filter 0.5s ease, transform 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease",
-        }}
-      >
-        <iframe
-          src={`https://www.youtube.com/embed/${video.id}?rel=0&modestbranding=1`}
-          title={video.label}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          className="absolute inset-0 w-full h-full"
-          style={{ border: "none" }}
-        />
-        {/* Transparent click-intercept overlay — disappears on first click, turning card colorful */}
-        {!activated && (
-          <div
-            className="absolute inset-0 z-10 cursor-pointer"
-            onClick={() => setActivated(true)}
-          />
-        )}
-      </div>
-    </div>
-  );
-}
+// The first video is shown large as the featured one
+const longFormVideos: Video[] = [
+  { id: "ai42nZBtAxQ", title: "Leonardo da Vinci", label: "Documentary" },
+  { id: "Sf6Qy7afCe8", title: "Podcast Hook", label: "Podcast" },
+  { id: "9jBidHT8HtM", title: "Stars", label: "Cinematic", thumb: "hqdefault" },
+  { id: "HUzLnW2F6ng", title: "Neuroplasticity", label: "Infotainment" },
+  { id: "MBsOlp-jpXc", title: "Ikigai", label: "Motion Graphics" },
+  { id: "VThpXoturoY", title: "Attention Hijacking", label: "Marketing" },
+];
 
 // ─── Section label + divider helper ───────────────────────────────────────────
 
-function SubSectionHeader({ tag, title }: { tag: string; title: string }) {
+function SubSectionHeader({ tag, title }: { tag: string; title: React.ReactNode }) {
   return (
     <div className="mb-10 text-center">
       <span className="font-nohemi text-xs font-medium uppercase tracking-[0.3em] text-white/40">
@@ -257,10 +96,35 @@ export function WorksSection() {
 
         {/* ── Short Form ── */}
         <SubSectionHeader tag="Short Form Content" title="Reels & Shorts" />
-        <div className="max-w-2xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6 mb-24 md:mb-32">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-24 md:mb-32">
           {shortFormVideos.map((video) => (
-            <ShortCard key={video.id} video={video} />
+            <VideoCard key={video.id} video={video} portrait />
           ))}
+        </div>
+
+        {/* Separator */}
+        <div className="mb-20 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+
+        {/* ── SaaS Animation ── */}
+        <SubSectionHeader tag="Product Motion" title="SaaS Animation" />
+        <div className="mb-24 md:mb-32">
+          <SaasCarousel films={saasFilms} />
+        </div>
+
+        {/* Separator */}
+        <div className="mb-20 h-px bg-gradient-to-r from-transparent via-white/10 to-transparent" />
+
+        {/* ── AI Creations ── */}
+        <SubSectionHeader
+          tag="Made with AI"
+          title={
+            <>
+              <span className="text-6xl md:text-7xl">Vox</span>
+            </>
+          }
+        />
+        <div className="mb-24 md:mb-32">
+          <AiSpotlight film={aiFilm} />
         </div>
 
         {/* Separator */}
@@ -268,9 +132,9 @@ export function WorksSection() {
 
         {/* ── Long Form ── */}
         <SubSectionHeader tag="Long Form Content" title="Long Form Videos" />
-        <div className="max-w-3xl mx-auto flex flex-col gap-16">
-          {longFormVideos.map((video) => (
-            <LongCard key={video.id} video={video} />
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+          {longFormVideos.map((video, i) => (
+            <VideoCard key={video.id} video={video} featured={i === 0} />
           ))}
         </div>
 

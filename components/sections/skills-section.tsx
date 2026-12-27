@@ -136,7 +136,7 @@ export function SkillsSection() {
         </div>
 
         {/* Skills grid */}
-        <ul className="grid grid-cols-1 grid-rows-none gap-4 md:grid-cols-12 md:grid-rows-3 lg:gap-4 xl:max-h-[36rem] xl:grid-rows-2">
+        <ul className="grid grid-cols-1 grid-rows-none gap-4 md:grid-cols-12 md:grid-rows-3 lg:gap-4 xl:grid-rows-2">
           {skills.map((skill) => (
             <SkillCard
               key={skill.title}
